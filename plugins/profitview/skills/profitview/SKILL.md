@@ -172,7 +172,7 @@ cancel
   - the left side must be a single variable.
 - **Data attached to a TradingView message:**
   - a last line like `#{{open}},{{high}},{{low}},{{close}},{{volume}},sl:{{plot_0}}` provides `open`/`close`/... and `_sl`;
-  - a preset's first line `#risk:2,lev:10` sets defaults for its variables, and `!` overwrites received values.
+  - a preset's first line `#risk:2,lev:10` sets defaults for its variables, and a name with a leading exclamation mark (`lev` in `#risk:2,!lev:10`) overwrites received values.
 - **Live values** for `if=` and parameters (after a `save` or with `pr=`): `last`, `bid`, `ask`, `mark`, `pos` (entry price), `liq`, `lastqty`, `lastprice`, `lastavg`, `filled`, `left`, `lastpnl` ...
 
 ## 9. Presets, parameters, several accounts
