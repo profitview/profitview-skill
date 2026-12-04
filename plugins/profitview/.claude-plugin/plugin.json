@@ -1,0 +1,20 @@
+{
+	"name": "profitview",
+	"version": "1.3.110",
+	"description": "Write, check, convert and explain ProfitView alert scripts, the commands of the TradingView alerts that the ProfitView Chrome extension trades with",
+	"author": {
+		"name": "ProfitView LLC",
+		"email": "support@profitview.app",
+		"url": "https://profitview.app"
+	},
+	"license": "MIT",
+	"homepage": "https://profitview.app/syntax/",
+	"repository": "https://github.com/profitview/profitview-skill",
+	"keywords": [
+		"profitview",
+		"tradingview",
+		"trading",
+		"alerts",
+		"crypto"
+	]
+}

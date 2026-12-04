@@ -1,0 +1,17 @@
+{
+	"name": "profitview",
+	"owner": {
+		"name": "ProfitView LLC",
+		"email": "support@profitview.app"
+	},
+	"metadata": {
+		"description": "The ProfitView alert syntax skill"
+	},
+	"plugins": [
+		{
+			"name": "profitview",
+			"source": "./plugins/profitview",
+			"description": "Write, check, convert and explain ProfitView alert scripts, the commands of the TradingView alerts that the ProfitView Chrome extension trades with"
+		}
+	]
+}
