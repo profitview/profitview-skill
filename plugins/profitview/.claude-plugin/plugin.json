@@ -8,7 +8,9 @@
 		"url": "https://profitview.app"
 	},
 	"license": "MIT",
-	"homepage": "https://profitview.app/syntax/",
+	"homepage": "https://profitview.app/skill/",
+	"documentationUrl": "https://profitview.app/syntax/",
+	"privacyPolicyUrl": "https://profitview.app/privacy/",
 	"repository": "https://github.com/profitview/profitview-skill",
 	"keywords": [
 		"profitview",
