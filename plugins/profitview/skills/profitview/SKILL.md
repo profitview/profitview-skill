@@ -28,8 +28,8 @@ This version of the skill has no bundled checker. Have every script you write ch
 - **Preset parameters** set them per call, without changing the script:
   - `ENTRY(ex=bybit,sym=btcusdt)` sets exchange and symbol;
   - `ENTRY(a=bybit:btcusdt:main)` sets `ex:sym:acc` in one value;
-  - `ENTRY(ap="bybit:btcusdt:acc1,binanceft:btcusdt:acc2")` runs in parallel for several accounts;
-  - `ENTRY(ap="[accs]")` runs for **all** accounts of the exchange, and `[accs grp*]` filters them by name.
+  - `ap=` with a list of `ex:sym:acc` runs in parallel for several accounts;
+  - `ap=` with the `[accs]` placeholder runs for **all** accounts of the exchange, and `[accs grp*]` filters them by name.
 - **Legacy form (older scripts):** wildcard preset names like `entry*`, fired as `entry_bybit_btcusdt`. The `[ex]`/`[sym]`/`[acc]` placeholders take the first exchange alias in the fired name and the parts after it.
 
 ## 3. Default lines
@@ -158,13 +158,13 @@ cancel
 ## 8. Variables, expressions, preprocessor
 
 - **Local variables** `_name` live for one run and come from preset parameters, attached plot data, `setvar=` / `set=` or `save`. **Global variables** `$name` persist and are shared by all alerts.
-  - Set them with `set=_n:5,$count:($count+1),_txt:"hello {sym}"`, or with `inc=` / `dec=` / `mul=` / `div=`.
+  - Set them with `set=_n:5,$count:($count+1)`, or with `inc=` / `dec=` / `mul=` / `div=`.
 - **Variables in parameters:**
   - `q=_qty`, `q=_qty*2`, `q=_risk%`;
   - `p=_entry+10`, `sl=_sl-0.5`; with a variable, `p`/`sl`/`tp` only allow `+` and `-`, while `q` and `l` only allow `*` and `/`;
   - `pr=_myplot` uses a plot as the price reference.
 - **Expressions in brackets** are calculated *before* the run: `q=[_risk / _lev]%`, `p=[close - 2*_atr]`. Operators: `+ - * / % ^` and parentheses.
-- **Fallbacks with `??`** (since 1.3.110): `q=[_myRisk ?? $defaultRisk ?? 1]%` takes the first variable that is set (not empty), otherwise the last value. Only the last value may be a number, expression or quoted text: `t=[_type ?? "limit"]`, `b=[side ?? "long"]`.
+- **Fallbacks with `??`** (since 1.3.110): `q=[_myRisk ?? $defaultRisk ?? 1]%` takes the first variable that is set (not empty), otherwise the last value. Only the last value may be a number, expression or quoted text.
 - **Preprocessor blocks:** `[if hour >= 22 or weekend]exit[end]` or `[if _x > 0]...[else]...[end]`. These are evaluated *before* the run and can span lines or sit inside a value (`q=[if long]10%[else]5%[end]`). Conditions:
   - comparisons with `< <= = == != <> >= >`;
   - for text, `=` / `!=` / `*=` (starts with), with comma lists, `*` wildcards, and `"quotes"` for exact text;
