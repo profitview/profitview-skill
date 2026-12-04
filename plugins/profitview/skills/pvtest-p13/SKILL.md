@@ -1,6 +1,6 @@
 ---
-name: pvtest-b-notable
-description: Test part b-notable of the ProfitView alert syntax skill.
+name: pvtest-p13
+description: Test part 13 of the ProfitView alert syntax skill.
 ---
 
 # ProfitView alert syntax
@@ -99,6 +99,27 @@ long
   - Jumping to a label that doesn't exist is an error unless the line also has `fb=` (a fallback target).
   - Reserved names (not usable as labels): `abort back this retry continue repeat skip do cancel cancelall cancelside closemarket closeall closeside`.
 - **Jump and conditional keys** take a target: a label, a number of lines to skip, or one of the words below.
+
+  Write the long form (first column); the short key in brackets is what logs and the reference use.
+
+  | key | jumps when |
+  |---|---|
+  | `skip=` / `goto=` / `jump=` | always (after the line succeeded) |
+  | `iffound=` (`ifo`) | the cancel/close/check found something |
+  | `ifnone=` (`ifn`) | it found nothing |
+  | `nopos=` / `noorder=` (`nr`) | there's nothing open at all, regardless of filters |
+  | `wrongside=` (`ws`) | something is open, but on the other side than `b=` |
+  | `wrongid=` (`wid`) | a closing command with `checkid=` (`cid`) found no open order with that id |
+  | `iflong=` / `ifshort=` (`ifl`, `ifs`) | the found position or order is long / short |
+  | `ifpartial=` (`ifp`) | the found order is partially filled |
+  | `ifbigger=` / `ifsmaller=` (`ifbg`, `ifsm`) | the size is bigger / smaller than the saved `lastqty` |
+  | `ifrejected=` (`ifr`) | a post-only order was rejected |
+  | `iftimeout=` (`ift`) | more than `maxtime=` has passed (`iftimefill` / `iftimenofill`: and the order was partly / not filled; `iftimepos` / `iftimenopos`: and a position exists / doesn't) |
+  | `ifslip=` (`ifsl`) | slippage exceeded `maxslip=` |
+  | `ifnomatchpos=` / `ifnomatchnopos=` (`ifnp`, `ifnnp`) | nothing matched, and a position exists / doesn't |
+  | `err=` | the line failed (after its retries) |
+  | `else=` | the `if=` condition of the line is false |
+  | `ifenabled=` / `ifdisabled=` (`ife`, `ifd`) | with `cha=NAME`: that alert is enabled / disabled |
 
 - **Target words:**
   - `abort` stops the alert. The bare keys `exit` / `abort` / `quit` are the same as `skip=abort`.
@@ -240,9 +261,3 @@ The script is often fine. Check the ProfitView log (each alert has an id like `[
 - **"Too much time between firing and running of alert!"**: the most common cause of a missed signal. *Maximum time since alert fired* (General Options, default **60 s**) is a safety feature: a signal that reaches ProfitView more than that many seconds after TradingView fired it is dropped, so a stale signal can't open a position at a price that moved on. TradingView sometimes delivers late, and so do an unstable connection or a busy computer. The log line "Received Alert ... (Ns slippage)" shows the delay of every alert. Raise the limit to what the strategy can tolerate; `0` turns the check off, which isn't recommended for live trading.
 - **"No matching PV alert found" / "Running of legacy alerts disabled!"**: the message didn't name a preset (check the spelling and the parameters, `ENTRY(side=long)`), so ProfitView tried to run it as a legacy alert. With *Disable legacy alerts* switched on (General Options), it is then ignored.
 - **A `FILTER:` / `LEGACY FILTER:` warning:** a bar, repeat or lock filter of the preset or the General Options held the alert back.
-
-## Reference files (read when needed)
-
-- `reference/commands.md`: every key with aliases, values, defaults and notes.
-- `reference/control-flow.md`: exact execution semantics (jumps, errors, retries, multi-account, parallel runs, presets).
-- `reference/examples.md`: checked example scripts for common strategies.
