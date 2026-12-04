@@ -24,3 +24,7 @@ Then just ask, e.g. "Write a ProfitView alert that opens a long with 10% of the 
 - `plugins/profitview/skills/profitview/`: the skill (`SKILL.md`, `reference/`, `scripts/check.js`)
 
 Generated from the ProfitView sources with each release, changes made here are overwritten.
+
+## License
+
+The documentation is MIT licensed. `scripts/check.js` is proprietary: it may only be used unmodified, as part of this skill, to check scripts for ProfitView. See [LICENSE](LICENSE).

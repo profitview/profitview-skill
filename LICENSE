@@ -1,3 +1,17 @@
+This repository is licensed in two parts.
+
+1. plugins/profitview/skills/profitview/scripts/check.js is proprietary:
+
+Copyright (c) 2026 ProfitView LLC. All rights reserved.
+This file is not covered by the MIT License of the skill's documentation. It may only be used unmodified,
+as part of this skill, to check scripts for ProfitView. Any other use, copying, modification,
+redistribution or reverse engineering requires the prior written permission of ProfitView LLC.
+
+2. Everything else (the documentation: README.md, SKILL.md, the reference/ files and the plugin
+   manifests) is licensed under the MIT License below.
+
+------------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 ProfitView LLC
