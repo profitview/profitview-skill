@@ -252,8 +252,7 @@ cancel
 2. **Write a short, readable script** following sections 2–10.
 3. **Have it checked:** ask the user to paste the script into ProfitView's alert editor (a PV Alert, or the alert message). It marks errors and warnings per line with the extension's own parser, warnings also flag what only goes wrong at runtime (keys that a line without an action drops, `ap=` misuse, `p=`/`q=` without a side, the `sl`/`tp` reference price pitfalls of sections 4 and 5). The skill from https://profitview.app also bundles that parser as a script, so Claude can run the check itself.
 4. **Fix every error.** Explain or remove every warning.
-5. **In the ProfitView repo only:** also run `node _tests/syntax.js script.txt --run --side long` to dry-run against a mocked Bybit Demo account and see the exact order requests.
-6. **When you hand the script over,** state which TradingView message triggers it and what each part does, in one or two sentences.
+5. **When you hand the script over,** state which TradingView message triggers it and what each part does, in one or two sentences.
 
 ## 13. When an alert doesn't run
 
