@@ -1,6 +1,6 @@
 # Command reference
 
-Generated from the command data of ProfitView 1.3.110. Keys are case-insensitive, every alias works the same.
+Generated from the command data of ProfitView 1.3.111. Keys are case-insensitive, every alias works the same.
 **Cmd**: is a command by itself (runs an action). **Def**: may stand in a line of its own to set the default for all following lines.
 
 ## Exchange, symbol, account
@@ -9,7 +9,7 @@ Generated from the command data of ProfitView 1.3.110. Keys are case-insensitive
 
 Def, default `*`, values: Account Name(s) / (no special characters!)
 
-The account name of the API key to use for this command (as defined under  Accounts on the left)
+The account to use for this command (as defined under  Accounts on the left)
 Multiple account names can be specified as comma separated list: a=acc1,acc2,acc3
 For different exchanges/symbols per account use: a=ex1:sym1:acc1,ex2:sym2:acc2
 If 'ex' or 'sym' is left empty the current defaults (first local, then General Options) are used, alternatively a=ex1:acc1,ex2:acc2 is possible!
@@ -46,7 +46,7 @@ Def, default `Exchange Name from Alert`, values: <exchange>
 The receiving exchange for this command
 Available: binance, binanceus, binanceft, binanceft-testnet, bitfinex, bybit, bybit-demo, bybit-testnet, coinbase, coinbase-sandbox, deribit, deribit-testnet, gemini, gemini-sandbox, kraken, krakenft, krakenft-demo, kucoin, kucoinft, oanda, oanda-sandbox, okx, okx-demo, phemex, phemex-testnet, poloniex, simplefx, simplefx-demo
 Note: When targeting multiple accounts via comma separated list in a= or ap= the exchange can be specified per account in the same way! (and in the same order as for a= / ap=)
-Note: It is highly recommended to use the  Symbol button (found in the alert editor and under the account settings) to insert exchange and symbol options conveniently and safely!
+Note: It is highly recommended to use the  Symbol button (found in the alert editor and under the account options) to insert exchange and symbol options conveniently and safely!
 
 ### `s=` (`sym`, `symbol`): Symbol
 
@@ -54,7 +54,7 @@ Def, default `Chart Symbol from Alert`, values: <symbol> (BTCUSDT / ETHEUR / ...
 
 Market on the receiving exchange to be targeted by this command – on margin exchanges specify sym=* with check=pos or close=pos to target all markets on the selected exchange!
 Note: When targeting multiple accounts via comma separated list in a= or ap= the symbol can be specified per account in the same way! (and in the same order as for a= / ap=)
-Note: It is highly recommended to use the  Symbol button (found in the alert editor and under the account settings) to insert exchange and symbol options conveniently and safely!
+Note: It is highly recommended to use the  Symbol button (found in the alert editor and under the account options) to insert exchange and symbol options conveniently and safely!
 
 
 ## Placing orders
@@ -126,7 +126,7 @@ Give the order a custom ID (if used with an order placing command) or filter by 
 Note: When used with a cancel/check orders command the app checks if an order ID starts with any of the listed IDs – also supports wildcards eg. id=1H*SL,*TP
 Native support: Binance, Binance Futures, Bybit, Deribit, Gemini, KuCoin, KuCoin Futures, OANDA, OKX, Phemex, SimpleFX
 Using ID Cache: Bitfinex, Coinbase Pro, Kraken, Kraken Futures, Poloniex
-Note: If you are using IDs with exchanges that rely on the ID Cache please make sure to check the Custom Order ID Cache Time setting under General Options!
+Note: If you are using IDs with exchanges that rely on the ID Cache please make sure to check the Custom Order ID Cache Time option under General Options!
 Note: As most exchanges require every order ID to be unique over a certain timeframe, clever mechanisms have been built in that "uniquify" every ID with a combination of alert/event id, command number and current timestamp etc. – if despite all of this you still receive an error about a duplicate order ID this usually points to a problem of running multiple app instances in parallel that try to place orders at the same time!
 
 ### `ismargin=` (`margin`): Is Margin Trade
@@ -729,9 +729,7 @@ See if below – specify what action to take when the if-conditon evaluated to f
 
 ### `end=` (`back`): Jump Back
 
-Shorthand for jump=back
-
-> Not in the in-app reference table (doc review B2).
+Shorthand for do=back
 
 ### `err=` (`error`, `iferror`, `onerror`): Error Handling
 
@@ -748,16 +746,14 @@ closeside (-2): Cancel orders, close all positions matching commands side (b=), 
 abort (-1): Don't process any more commands in this alert
 back (-0.5): Resume execution after the command that initiated the last jump
 this (-0.2): Resume execution at the command right after the last jump mark (loop)
-retry (0): Default – retry and/or continue with the next command (according to Exchange or local retry settings)
+retry (0): Default – retry and/or continue with the next command (according to Exchange or local retry options)
 continue (0.5): Continue with the next command (no retries / same as retries=0)
 <number> / <label>: Skip over the next given number of commands or jump to given label
 Note: If ep= is also specified, positions are closed via limit order (otherwise market)
 
 ### `exit=` (`abort`, `quit`): Stop Alert
 
-Shorthand for do=abort
-
-> Not in the in-app reference table (doc review B2).
+Shorthand for do=abort (stops the alert)
 
 ### `fb=` (`fallback`): Fallback Action
 
@@ -773,8 +769,11 @@ The specified condition is evaluated before the rest of the current command line
 Uses the same format for condition as the preprocessor version of IF / ELSE described below!
 Note: If the condition contains any spaces it has to be enclosed in brackets, eg. if=(close
 Note: All pre-defined variables listed under Unified Alerts can also be used freely in the condition!
+Note: The values of the current line can be checked as well: _count (how often this line has run in the current alert run, 1 on the first run, loops and repeats count up), _time (timestamp in ms when this line started running), _line (line number of this command in the script), eg. if=(_count > 3) abort to leave a loop – they only exist while the line runs, not in [if ...] or other [...] placeholders
 
 > Evaluated when the line runs. False without `else=` skips only this line. Same comparison syntax as `[if]`; the left side is one variable.
+>
+> `_count` / `_time` / `_line` of the line itself work here (and in `set=`, `{…}` of notifications), not in `[if]`.
 
 ### `ifbg=` (`ifbigger`): If Bigger
 
@@ -991,9 +990,9 @@ Shorthand for jumpdelay (see above) with negative value (delay only backward jum
 
 ### `retries=`: Retries
 
-Def, default `Exchange Setting`, values: <number>
+Def, default `Exchange Option`, values: <number>
 
-Number of times the command is repeated in case of an error (overriding Exchange specific global settings)
+Number of times the command is repeated in case of an error (overriding Exchange specific global options)
 
 ### `retryall=`: Retry All Errors
 
@@ -1012,14 +1011,17 @@ bar / candle: Time since the current alerts bar started (depends on the alerts b
 cbar: Same like the bar option with the difference that PV ensures it is always calculated relative to the bar that is current when the alert commands actually start processing (mainly only affects Per Bar Close TV alerts)
 eod / eodutc: Time since last midnight, either local time or UTC based (only for PnL query)
 
-### `skip=` (`do`, `go`, `goto`, `jump`, `loop`): Skip Commands
+### `skip=` (`goto`, `do`, `jump`, `go`, `loop`): Skip Commands
 
 Cmd, default `continue / 0 ; this / -0.2 (for loop)`, values: cancel / cancelall / cancelside / closemarket / closeall / closeside / abort / back / this / retry / continue / <number> / <label>
 
 Skip over the next given number of commands (rounded; skip=-1 is the same as abort) or jump to given label, unless error
+Recommended forms: goto=label to jump to a label, do=action for the pre-defined actions (do=abort, do=cancelall, do=closeall, do=back …), skip=number to skip lines – all of them are the same command
 Labels: :name alone on a line marks a jump target, :a,b gives it several names (see Script Structure for the reserved names); a jump to an unknown label is an error, unless the line has fb=
 Note: See err= above for all available options!
-Supported shorthands: back or end for skip=back (-0.5) // abort or exit or quit for skip=abort (-1)
+Supported shorthands: abort or exit or quit for do=abort (-1, stops the alert, eg. if=(_count > 3) abort) // back or end for do=back (-0.5) // loop alone for do=this (-0.2)
+
+> Write `goto=<label>` for labels, `do=<action>` for the pre-defined words (`do=abort`, `do=cancelall` …), `skip=<n>` for a number of lines; `abort` / `exit` alone = `do=abort`.
 
 ### `time=` (`maxtime`): Maximum Time
 
@@ -1030,9 +1032,9 @@ Note: Time is always checked before a command line containing this option is exe
 
 ### `timeout=`: Timeout
 
-Def, default `Exchange Setting`, values: <number> (> 0)
+Def, default `Exchange Option`, values: <number> (> 0)
 
-Timeout in seconds between command retries in case of an error (overriding Exchange specific global settings)
+Timeout in seconds between command retries in case of an error (overriding Exchange specific global options)
 
 ### `wid=` (`wrongid`): Wrong Order ID
 
@@ -1332,6 +1334,7 @@ Shorthand for updateprice=1 save=1
 Cmd, values: var:number / var:"text" / var:(expression), ... (list)
 
 A list of comma separated variable assignments (either local via _name:... or global via $name:...) that is processed after the main command in the current command line was executed – supports expressions (calculations) in the same format as the preprocessor Placeholders described below!
+The values of the current line work in expressions and "text {…}" as well: _count (runs of this line so far), _time (start of this line in ms), _line (line number), eg. set=$started:_time
 Supported shorthands: inc=_var:1 or inc=_var for set=_var:(_var+1) // dec=_var:1 or dec=_var for set=_var:(_var-1) // mul=_var:1 or mul=_var for set=_var:(_var*1) // div=_var:1 or div=_var for set=_var:(_var/1)
 
 > Runs AFTER the line's action. `"text {field}"` or an expression. `_name` local (this run), `$name` global (persistent, shared).
@@ -1541,7 +1544,7 @@ Cmd, values: Target:"Message":"Subject":Recipient, ... / 0, 1, 2, 3
 
 Send custom messages to the specified platforms or enable/disable notifications
 target: any of...
-d / discord = Discord (optionally with :webhook),
+d / discord = Discord (optionally with the address of another Discord channel),
 e / email = Email (optionally with :subject & :recipients),
 i / ifttt = IFTTT,
 l / log = Log (optionally with :loglevel 0-6),
@@ -1553,7 +1556,8 @@ t / telegram = Telegram (optionally with :chat-id)
 4: Force built-in notifications including balance, account and leverage info for this command
 All syntax parameters (p, q etc.) can be used in custom messages via {fieldname} – and if an order was created or checked/canceled all returned order/position fields (check the log to see what a particular exchange sends!)
 Optionally numbers in fields can be formatted via {field.x} eg. {price.3} outputting 123.456 – for text the same format will truncate it to the specified number of "subparts" eg. {lastid.2} will shorten an order ID like SOME-ENTRY-ALERT-12345 to SOME-ENTRY
-Other pre-defined fields: alert, account, exchange, leverage, bartime, time, balance, available, total, price, _count
+Other pre-defined fields: alert, account, exchange, leverage, bartime, time, balance, available, total, price
+Of the current line: _count (how often this line has run in the current alert run, 1 on the first run), _time (timestamp in ms when this line started running), _line (line number of this command in the script) – also usable in if= and set=
 For positions: _date, _entry, _profit, _side, _size, _sizeCoin, _sizeUSD, _symbol, _symbols (multiple orders / positions), pnl, pnlLev, pnlTotal, relSize
 With cached price (or up=1): ask, bid, mid, custom1.. etc.
 Note: Since version 1.3.35 calculations (+ (addition), - (subtraction), / (division), * (multiplication), % (modulo) and ^ (power of)) are supported for numeric fields in placeholders – eg. {price-close} (use : to specify number of decimals eg. {price/2:3} produces 12345.123)
@@ -1587,10 +1591,10 @@ Run specified PV Alert using currently set exchange, symbol, account, OHLCV data
 The following parameters can be used with this command to specify different default values:
 e (Exchange), s (Symbol), a (Account), b (Side)
 All other defaults set before in the calling alert (eg. q, l, p, err) are inherited as well, and can be overridden within the alert being run.
-Note: All filtering / locking etc. settings of the "included" alert are ignored – use runen to only run enabled alerts (otherwise also disabled alerts are run)!
+Note: All filtering / locking etc. options of the "included" alert are ignored – use runen to only run enabled alerts (otherwise also disabled alerts are run)!
 Note: Alert can be specified by one of its names or by its unique ID (found under the name field of the expanded alert) – wildcards (*) supported for alert names, but only first match will be run!
 
-> Waits for the called alert (like an include). It inherits exchange:symbol, account, default params, variables; side = the line's b= or the caller's side. Its filters are not applied. The name must exist (checker: --presets).
+> Waits for the called alert (like an include). It inherits exchange:symbol, account, default params, variables; side = the line's b= or the caller's side. Its filters are not applied. The name must exist.
 
 ### `runen=`: Run Alert If Enabled
 
@@ -1611,7 +1615,7 @@ Note: Alert can be specified by one of its names or by its unique ID (found unde
 Cmd, values: Anything (excluding special characters)
 
 Trigger specified PV Alert using currently set exchange, symbol, account, OHLCV data and custom variables/plots (can be overridden within the alert) and immediately resuming running this alert in parallel – similar to triggering the other alert externally via an event!
-Note: All filtering / locking etc. settings of the triggered alert are ignored – use triggeren to only trigger enabled alerts (otherwise also disabled alerts are triggered)!
+Note: All filtering / locking etc. options of the triggered alert are ignored – use triggeren to only trigger enabled alerts (otherwise also disabled alerts are triggered)!
 Note: Alert can be specified by one of its names or by its unique ID (found under the name field of the expanded alert) – wildcards (*) supported for alert names, but only first match will be triggered!
 
 > Like run= but starts the alert in parallel and goes on immediately.

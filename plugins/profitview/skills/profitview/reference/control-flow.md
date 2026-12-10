@@ -41,7 +41,7 @@ How ProfitView runs a script, taken from the extension's code. Read this when a 
    4. **A line with no action:**
       - its default-able keys become defaults for the following lines (if it has no internal key);
       - `ap=` starts the parallel children;
-      - `n=` notifies, then `enable/disable/toggle/interval/setvar/unset` run, and `skip=` jumps.
+      - `n=` notifies, then `enable/disable/toggle/interval/setvar/unset` run, and `goto=` / `do=` jumps.
    5. **A line with an action:**
       - `max=` is checked (an error after N iterations of this line, unless the line jumps);
       - then `lockcheck=` and the CMC price change checks;
@@ -55,7 +55,7 @@ How ProfitView runs a script, taken from the extension's code. Read this when a 
 
 - **What makes a default line:** no action key (`b c ch ub up tb loan repay convert query lock lockcheck time max min1h…max7d trigger triggeren run runen exitall pauseall resumeall restart`) and no internal key (`n enable disable toggle interval setvar unset skip`).
 - **What it copies into the defaults:** only `a e s d l lr p pr q qr slref tpref soref tsref trref minsr maxsr minspref maxspref retries retryall timeout minb maxb minp maxp minq maxq bc pc jd err sv y pm since iso mt ismargin`. The account is not taken in parallel runs.
-- **Ignored there:** other keys (`t`, `sl`, `tp`, `b`, `u`, `id`, `cm` …). The checker does not warn about them.
+- **Ignored there:** other keys (`t`, `sl`, `tp`, `b`, `u`, `id`, `cm` …). The alert editor does not warn about them.
 
 ## Conditionals and jumps
 
@@ -88,9 +88,9 @@ How ProfitView runs a script, taken from the extension's code. Read this when a 
 | `<n>` | n | Skip the next n lines. |
 | `continue` (for `err=`: `retry`) | 0 | No jump, next line. |
 | `repeat` / `retry` (for `err=`: `continue`) | 0.5 | Repeat this line (for `err=`: ignore the error, no retries). |
-| `this` / `loop` | −0.2 | Back to the last jump target (or the nearest label above). The bare key `loop` = `skip=this`. |
-| `back` | −0.5 | Return to the line after the last jump (subroutine). The bare keys `back` / `end`. |
-| `abort` | −1 | Stop the alert. The bare keys `exit`, `abort`, `quit`. |
+| `this` / `loop` | −0.2 | Back to the last jump target (or the nearest label above). The bare key `loop` = `do=this`. |
+| `back` | −0.5 | Return to the line after the last jump (subroutine). The bare keys `back` / `end` = `do=back`. |
+| `abort` | −1 | Stop the alert. The bare keys `exit`, `abort`, `quit` = `do=abort`. |
 | `closeside` | −2 | Cancel orders, close the position on `b=`'s side, stop. |
 | `closeall` | −3 | Cancel orders, close all positions (limit at `ep=` if set, else market), stop. |
 | `closemarket` | −4 | Cancel orders, close all positions at market, stop. |
@@ -101,14 +101,14 @@ How ProfitView runs a script, taken from the extension's code. Read this when a 
 **The swap:** for every jump key except `err`, the words `retry` and `continue` are swapped. `ifn=continue` = go on, `ifn=retry` = repeat the line, while `err=continue` = no retries, go on.
 
 **Loop control:**
-- `max=N` limits the iterations of a jump or repeat;
+- `max=N` limits the iterations of a jump or repeat (it counts the line's `_count`);
 - `jd=` (`jumpdelay`) waits before a jump. The default `-3` means 3 s only on backward jumps; a positive value waits on every jump. `retrydelay=3s` is the same as `jd=-3s`;
 - `time=` / `maxtime=` limits the time since the alert fired (`since=bar|cbar` for the bar start);
 - a jump to an unknown label is an error, unless the line has `fb=` (the fallback target replaces it).
 
 ## Errors and retries
 
-- **When the exchange settings apply:** they enable retries for orders and/or cancels with `retries` and `timeout`. `retries=` / `timeout=` override them per line or as defaults.
+- **When the exchange options apply:** they enable retries for orders and/or cancels with `retries` and `timeout`. `retries=` / `timeout=` override them per line or as defaults.
 - **Errors that are never retried:** invalid parameters, no balance, permission problems, among others. `retryall=1` retries them anyway; "not enough balance" is retried with the General Options "retry balance".
 - **Warnings instead of errors:** some errors (e.g. "no position") are only warnings and don't trigger `err=`.
 - **The default is `err` = 0:** after giving up, the alert simply goes on. **Stop it with `err=abort`** on the entry, or make it a default with `err=abort` in a default line.
@@ -158,3 +158,4 @@ How ProfitView runs a script, taken from the extension's code. Read this when a 
   - in `if=` and `set=` expressions while running;
   - in parameters (`q=_x`, `p=_x+10`, `pr=_x`);
   - in notifications (`{_x}`, `{lastprice.2}`, `{price-close:2}`).
+- **Built-in values of the running line** (no `set=` needed): `_count` how often this line has run in the current alert run (1 on the first run, loops and repeats count up, once per line with `a=`), `_time` timestamp in ms when this line started, `_line` its line number in the script. They work in `if=`, `set=` and notifications (`if=(_count > 3) abort`, `set=$started:_time`, `echo="line {_line}, run {_count}"`), not in `[...]`, which is resolved before the run. A local variable of the same name is shadowed.

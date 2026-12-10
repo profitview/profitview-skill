@@ -272,7 +272,7 @@ cancel
 
 ### Entry preset that reuses a shared exit preset
 
-`run=` waits for the called preset; it inherits market, account and defaults. The name must belong to an existing PV Alert, which the checker reports otherwise (pass your preset names with `--presets`).
+`run=` waits for the called preset; it inherits market, account and defaults. The name must belong to an existing PV Alert, which the alert editor reports otherwise.
 
 <!-- name: ENTRY_LONG -->
 ```pv

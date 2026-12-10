@@ -7,6 +7,7 @@
    - keep the short everyday forms: `long=10%`, `close=50%`, `marketclose`, `cancel`, `ifpos=abort`, `q= p= sl= tp= ts= id=`, `market`;
    - write conditionals in their long form: `iflong=` / `ifshort=` / `iffound=` / `ifnone=` / `wrongside=` / `nopos=` / `iftimeout=` / `ifpartial=` / `ifrejected=` / `ifslip=`, not `ifl=` / `ifs=` / `ifo=` / `ifn=` / `ws=` / `nr=` / `ift=` …;
    - also long: `lev=` (not `l=`), `stop=` (not `so=`), `expect` (not `ret=1`), `maxslip=` (not `msl=`), `jumpdelay=` (not `jd=`), `wrongid=` (not `wid=`), `ex=` / `sym=` (not `e=` / `s=`), `maximum=` / `order=` (not `cm=` / `cmo=`);
+   - jumps: `goto=label` for labels, `do=abort` / `do=cancelall` … for the pre-defined actions (not `skip=` / `jump=` / `go=`), and `abort` / `exit` alone to stop;
    - flags bare, since a bare flag is 1: `reverse` (not `cr=1`), `reduce` (not `r=1`), and `reduce=0` to turn it off.
 5. Protect the entry: `err=abort` on the entry line, so the stops don't go out without a position. Use `cancel` before a new entry to clear old orders.
 6. Give orders `id=`s (`id=[id]-SL`), so later lines and other alerts can target them.

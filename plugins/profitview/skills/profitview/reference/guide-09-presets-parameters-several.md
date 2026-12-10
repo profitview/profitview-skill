@@ -15,6 +15,6 @@
   - Typical uses: periodic checks (move stops, close stale positions, trim at a PnL), timeouts (`interval=TIMEOUT,+2h` after an entry, where the `TIMEOUT` preset closes what is still open), and start/stop routines.
   - *Schedule* (the other option) works the other way round: it doesn't start the alert, it only permits TradingView signals within the schedule.
 - **Several accounts:**
-  - `a=acc1,acc2` runs each line once per account, **one after another**. Jumps are decided after the last account, and one account is enough: one failed account takes the `err=` jump, one matching account a conditional jump (`iflong=`, `wrongside=` …). Success jumps (`iffound=`, `skip=`) need all accounts to succeed.
+  - `a=acc1,acc2` runs each line once per account, **one after another**. Jumps are decided after the last account, and one account is enough: one failed account takes the `err=` jump, one matching account a conditional jump (`iflong=`, `wrongside=` …). Success jumps (`iffound=`, `goto=`) need all accounts to succeed.
   - `ap=acc1,acc2` in its own (default) line runs **everything after it in parallel**: the rest of the script branches out almost like separate alerts, one independent run per account (or `ex:sym:acc`), each with its own jumps and error handling. Lines before it run once; `_vars` and defaults set before it are copied into every branch. It's allowed once per alert; keep loops below it. **Prefer `ap=`** for trading.
   - Per-account values follow the account list: `ap=a1,a2` with `q=5%,10%`.
